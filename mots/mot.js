@@ -1,5 +1,5 @@
 // Le plateau des pages « Les mots des échecs en clair » : UNE position, les cases importantes surlignées,
-// et un bouton « Montre-moi » qui joue le premier coup. Ensuite on avance à son rythme : « Suivant », « Précédent ».
+// et un bouton « Voir la suite » qui joue le premier coup. Ensuite on avance à son rythme : « Suivant », « Précédent ».
 // À la fin, « Suivant » s'éteint et « Recommencer » apparaît sous la phrase, à une autre place :
 // un double toucher trop rapide ne ramène jamais au départ. Comme sur les pages « ouvertures ».
 // La position (en FEN), les cases et les coups viennent du fichier donnees.js de chaque page (window.MOT).
@@ -104,7 +104,7 @@
   }
 
   // Les deux boutons, juste sous le plateau, toujours à la même place. Celui de droite change de mot :
-  // « Montre-moi » au départ, « Suivant » ensuite (éteint à la fin).
+  // « Voir la suite » au départ, « Suivant » ensuite (éteint à la fin).
   var boutons = el('div', 'mot-boutons', carte);
   var bAvant = el('button', 'mot-bouton mot-precedent', boutons);
   bAvant.type = 'button';
@@ -164,7 +164,7 @@
     var etat = n === 0 ? 'depart' : n === dernier ? 'fini' : 'joue';
     carte.setAttribute('data-etat', etat);
     bAvant.disabled = n === 0;
-    bApres.textContent = etat === 'depart' ? 'Montre-moi' : 'Suivant';
+    bApres.textContent = etat === 'depart' ? 'Voir la suite' : 'Suivant';
     bApres.className = 'mot-bouton ' + (etat === 'depart' ? 'mot-bouton-montre' : 'mot-suivant');
     var auClavier = document.activeElement === bApres || document.activeElement === bRecommencer;
     bApres.disabled = etat === 'fini';

@@ -1,4 +1,4 @@
-// LE PION ISOLÉ — la position de l'exemple, les cases surlignées et les coups que joue « Montre-moi ».
+// LE PION ISOLÉ — la position de l'exemple, les cases surlignées et les coups que joue « Voir la suite ».
 // Un autre mot = un autre fichier comme celui-ci (et sa page index.html pour les textes).
 // « fen » : la position de départ. « cases » : les cases surlignées avant le premier coup.
 // « de » et « vers » : les cases du coup. « nom » : le coup comme on l'écrit en français (C cavalier, F fou, T tour, D dame, R roi).
@@ -12,6 +12,6 @@ window.MOT = {
   titreDepart: 'La position',
   phraseDepart: 'Le pion noir en d5 est isolé : aucun pion noir sur les colonnes c et e. Ce sont la tour et le cavalier qui le gardent.',
   coups: [
-    { de: 'f3', vers: 'd4', nom: 'Cd4', phrase: 'Ton cavalier s’installe juste devant le pion. Aucun pion noir ne peut le chasser, et le pion est bloqué.', cases: ['f3', 'd4', 'd5'] },
+    { de: 'f3', vers: 'd4', nom: 'Cd4', phrase: 'Le cavalier blanc s’installe juste devant le pion. Aucun pion noir ne peut le chasser, et le pion est bloqué.', cases: ['f3', 'd4', 'd5'] },
   ],
 };
