@@ -43,7 +43,7 @@ window.TEXTES = {
     'hist-sur': 'À propos d’{nom}',
     'hist-titre': 'Un coach qui suit le joueur de partie en partie.',
     'hist-1': '{nom} est né d’un besoin simple. Les outils pour apprendre les échecs sont souvent complexes, ou chers pour ce qu’ils offrent.',
-    'hist-2': 'La plupart calculent : ils donnent un coup, rarement un plan. {nom} cherche à faire comprendre le jeu plutôt qu’à faire réciter la théorie : expliquer les déséquilibres d’une position et aider à construire un plan.',
+    'hist-2': 'La plupart calculent : ils donnent un coup, rarement un plan. {nom} explique le plan et la théorie : les coups à connaître, les déséquilibres de la position, et le plan qui en découle.',
     'hist-3': 'Le projet réunit des outils reconnus : le moteur Stockfish pour le calcul, une IA pour l’explication, et un contrôle de chaque coup entre les deux.',
     'hist-4': 'C’est une première version : des fonctions manquent encore, et les avis des joueurs décident de la suite.',
     'hist-signe': 'Maxime',
