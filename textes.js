@@ -2,12 +2,12 @@
 // {nom} est remplacé par le nom du produit (reglages.js).
 window.TEXTES = {
   fr: {
-    'titre-page': '{nom} — le coach d’échecs qui part de vos parties',
+    'titre-page': '{nom} — analysez vos parties d’échecs, gratuit sur ordinateur',
     'autre-langue': 'English',
     'nav-histoire': 'L’histoire',
     'hero-pastille': 'Appli pour ordinateur · bientôt à télécharger',
-    'hero-titre': '{nom}, le coach d’échecs qui part de vos parties.',
-    'hero-phrase': 'Une appli gratuite pour ordinateur. Le moteur Stockfish analyse vos parties, une IA les explique, et chaque coup cité est vérifié avant d’être affiché.',
+    'hero-titre': 'Comprenez ce qui vous coûte vos parties d’échecs.',
+    'hero-phrase': '{nom} est un coach d’échecs gratuit pour ordinateur. Le moteur Stockfish analyse vos parties, une IA les explique en termes simples, et chaque coup cité est vérifié avant d’être affiché.',
     'dif-titre': 'Pourquoi c’est différent',
     'dif-phrase': 'Gratuit, sans publicité, sans marge sur l’IA.',
     'dif-1-t': 'Un plan, pas seulement un coup',
@@ -141,12 +141,12 @@ window.TEXTES = {
     'ev-pieces-n': 'rois,dames,tours,fous,cavaliers,pions',
   },
   en: {
-    'titre-page': '{nom} — a chess coach of your own',
+    'titre-page': '{nom} — analyze your chess games, free on your computer',
     'autre-langue': 'Français',
     'nav-histoire': 'The story',
     'hero-pastille': 'Desktop app · download coming soon',
-    'hero-titre': 'A chess coach of your own.',
-    'hero-phrase': 'It starts from your real games. Stockfish calculates, Claude explains, and {nom} checks every move before showing it to you.',
+    'hero-titre': 'See what is costing you your chess games.',
+    'hero-phrase': '{nom} is a free chess coach for your computer. Stockfish analyses your games, Claude explains them in plain words, and {nom} checks every move before showing it to you.',
     'dif-titre': 'Why it is different',
     'dif-phrase': 'A chess coach at cost price: {nom} is free and takes nothing on the AI.',
     'dif-1-t': 'A plan, not just a move',
