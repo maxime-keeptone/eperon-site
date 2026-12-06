@@ -5,8 +5,8 @@ window.REGLAGES = {
   // Il change partout d'un coup.
   nom: 'Éperon',
 
-  // Adresse du dépôt public (le code et le guide d'installation). Vide = « Le code sera publié bientôt ».
-  adresseCode: '',
+  // Adresse de la page de téléchargement (les boutons « Télécharger gratuitement » de l'accueil). Vide = « bientôt ».
+  adresseCode: '/telecharger/',
 
   // Adresse où les joueurs donnent leur avis (la boîte à idées du dépôt GitHub, gratuite). Vide = « bientôt ».
   adresseAvis: '',

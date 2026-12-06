@@ -1,0 +1,284 @@
+/* La page « Télécharger » : une page courte, une seule colonne, façon Réglages.
+   Mêmes couleurs et mêmes tailles que le reste du site (variables de /style.css). */
+
+/* ---- La colonne : tout le contenu tient dans la même largeur, alignée sur le logo ---- */
+.tel {
+  --tel-col: 760px;
+}
+.tel > section {
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding-left: var(--marge);
+  padding-right: var(--marge);
+}
+.tel > section > * {
+  max-width: var(--tel-col);
+}
+
+/* ---- Le haut : la pastille de la version, au-dessus du titre ---- */
+.tel-etat {
+  display: flex;
+  margin: 4px 0 12px;
+}
+.tel-telephone {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-radius: var(--r-lg);
+  background: var(--accent-soft);
+  color: var(--text);
+  text-wrap: pretty;
+}
+.tel-telephone[hidden] {
+  display: none;
+}
+
+/* ---- Télécharger : un gros bouton, déjà choisi (façon Chrome, Zed, Notion) ---- */
+.tel-choix {
+  padding-top: 28px;
+}
+.tel-un[hidden],
+.tel-trois[hidden],
+.tel-intel[hidden] {
+  display: none;
+}
+.tel-gros {
+  width: 100%;
+  min-height: 60px;
+  padding: 0 32px;
+  font-size: 19px;
+  white-space: normal;
+  text-align: center;
+}
+.tel-infos {
+  margin-top: 12px;
+  color: var(--text-3);
+  font-size: var(--t-petit);
+  text-wrap: pretty;
+}
+.tel-infos + .tel-infos {
+  margin-top: 4px;
+}
+.tel-infos a,
+.tel-lien {
+  color: var(--accent-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+.tel-infos a:hover,
+.tel-lien:hover {
+  text-decoration: underline;
+}
+/* Sans programme : trois gros boutons, empilés au téléphone, côte à côte à l'ordinateur. */
+.tel-trois-boutons {
+  display: grid;
+  gap: 10px;
+}
+
+/* « Un autre ordinateur ? » : une petite ligne qui déplie la liste complète. */
+.tel-autre {
+  margin-top: 20px;
+}
+.tel-autre > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tap);
+  margin-left: -8px;
+  padding: 0 8px;
+  color: var(--text-2);
+  font-size: var(--t-petit);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--r-md);
+}
+.tel-autre > summary::-webkit-details-marker {
+  display: none;
+}
+.tel-autre > summary::after {
+  content: '›';
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 0.2s var(--ease);
+}
+.tel-autre[open] > summary::after {
+  transform: rotate(90deg);
+}
+.tel-autre > summary:hover {
+  color: var(--text);
+}
+.tel-autre > summary:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.tel-autre .tel-liste {
+  margin-top: 8px;
+}
+.tel-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.tel-ligne {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+.tel-texte {
+  min-width: 0;
+}
+.tel-texte p {
+  font-size: var(--t-petit);
+}
+.tel-lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  white-space: nowrap;
+}
+
+/* Téléphone ou tablette (telecharger.js) : la phrase laisse la place au message, aucun bouton de téléchargement. */
+.tel-sur-telephone .tel-phrase,
+.tel-sur-telephone .tel-choix {
+  display: none;
+}
+
+/* ---- Installer ---- */
+.tel-installer {
+  padding-top: 32px;
+}
+.tel-ici[hidden] {
+  display: none;
+}
+/* Les titres sous la liste : un cran sous le grand titre, tous pareils. */
+.tel-ici h2,
+.tel-bloc h2 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+.tel-bloc h2.tel-h3 {
+  font-size: var(--t-corps);
+  line-height: 1.3;
+}
+.tel-ici-carte {
+  margin-top: 12px;
+  padding: 16px;
+}
+/* Les gestes des autres ordinateurs : des plis fermés, un peu plus bas. */
+.tel-ici:not([hidden]) + .tel-plis {
+  margin-top: 16px;
+}
+.tel-plis summary h3 {
+  font-size: var(--t-corps);
+}
+.tel-pli-corps {
+  padding: 0 16px 16px;
+  color: var(--text-2);
+}
+.tel-ici-carte .tel-pli-corps {
+  padding: 0;
+}
+.tel-pli-corps > p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.tel-pli-corps > * + * {
+  margin-top: 10px;
+}
+.tel-gestes {
+  display: grid;
+  gap: 6px;
+}
+.tel-gestes > li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  color: var(--text-2);
+}
+.tel-libelle {
+  color: var(--text);
+  font-weight: 700;
+}
+.tel-points {
+  display: grid;
+  gap: 8px;
+}
+.tel-points strong {
+  color: var(--text);
+}
+
+/* ---- À savoir, l'avis, puis les plis du bas ---- */
+.tel-bloc {
+  padding-top: 40px;
+}
+.tel-bloc > .bloc-phrase {
+  margin-top: 6px;
+}
+.tel-bloc > .groupe {
+  margin-top: 12px;
+}
+.tel-bloc.tel-avis,
+.tel-bloc.tel-bas {
+  padding-top: 16px;
+}
+.tel-avis .groupe {
+  margin-top: 0;
+  padding: 16px;
+}
+.tel-avis .tel-ligne {
+  gap: 12px;
+}
+.tel-discord {
+  margin-top: 0;
+}
+
+@media (min-width: 600px) {
+  .tel-ligne {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .tel-ligne .tel-discord {
+    flex: none;
+  }
+  .tel-un .tel-gros {
+    width: auto;
+    min-width: 340px;
+  }
+  .tel-trois-boutons {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 900px) {
+  .tel-etat {
+    margin: 8px 0 16px;
+  }
+  .tel-choix {
+    padding-top: 36px;
+  }
+  .tel-gros {
+    min-height: 64px;
+    font-size: 20px;
+  }
+  .tel-liste > li {
+    padding: 16px 24px;
+  }
+  .tel-ici-carte {
+    padding: 20px 24px;
+  }
+  .tel-bloc {
+    padding-top: 48px;
+  }
+  .tel-bloc.tel-avis,
+  .tel-bloc.tel-bas {
+    padding-top: 16px;
+  }
+  .tel-avis .groupe {
+    padding: 16px 24px;
+  }
+}

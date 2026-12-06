@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-code="non" data-avis="non" data-discussion="non" data-contact="non" data-liste="non" data-formulaire="non" data-attente="non" data-appli="non">
+<html lang="fr" data-code="oui" data-avis="non" data-discussion="non" data-contact="non" data-liste="non" data-formulaire="non" data-attente="non" data-appli="non">
   <head>
     <meta charset="utf-8" />
     <!-- Protection : la page ne charge que ses propres fichiers et n'envoie rien ailleurs. -->
@@ -11,7 +11,7 @@
     <title>Éperon — analysez vos parties d’échecs, gratuit sur ordinateur</title>
     <meta
       name="description"
-      content="Analysez vos parties d’échecs avec Éperon, un coach gratuit pour ordinateur : le moteur Stockfish calcule, une IA explique en termes simples ce qui vous coûte des points. Bientôt à télécharger."
+      content="Analysez vos parties d’échecs avec Éperon, un coach gratuit pour ordinateur : le moteur Stockfish calcule, une IA explique en termes simples ce qui vous coûte des points. Pour Mac, Windows et Linux."
     />
     <link rel="canonical" href="https://eperon.io/" />
     <!-- Ce que voient Google et les messageries quand on colle le lien. -->
@@ -19,7 +19,7 @@
     <meta property="og:site_name" content="Éperon" />
     <meta property="og:url" content="https://eperon.io/" />
     <meta property="og:title" content="Éperon — analysez vos parties d’échecs, gratuit sur ordinateur" />
-    <meta property="og:description" content="Analysez vos parties d’échecs avec Éperon, un coach gratuit pour ordinateur : le moteur Stockfish calcule, une IA explique en termes simples ce qui vous coûte des points. Bientôt à télécharger." />
+    <meta property="og:description" content="Analysez vos parties d’échecs avec Éperon, un coach gratuit pour ordinateur : le moteur Stockfish calcule, une IA explique en termes simples ce qui vous coûte des points. Pour Mac, Windows et Linux." />
     <meta property="og:image" content="https://eperon.io/images/partage.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -47,14 +47,14 @@
       <!-- Le premier écran : ce que c'est, et l'échiquier. Au téléphone, style.css range : pastille, titre, phrase, le bouton et son mot, puis l’échiquier et le lien. -->
       <section class="hero">
         <div class="hero-texte">
-          <p class="hero-etat si-code-non"><span class="pastille"><span class="point" aria-hidden="true"></span><span data-t="hero-pastille">Appli pour ordinateur · bientôt à télécharger</span></span></p>
+          <p class="hero-etat si-code-non"><span class="pastille"><span class="point" aria-hidden="true"></span><span data-t="hero-pastille">Appli pour ordinateur · Mac, Windows et Linux</span></span></p>
           <h1 data-t="hero-titre">Comprenez ce qui vous coûte vos parties d’échecs.</h1>
           <p class="hero-phrase" data-t="hero-phrase">Éperon est un coach d’échecs gratuit pour ordinateur. Le moteur Stockfish analyse vos parties, une IA les explique en termes simples, et chaque coup cité est vérifié avant d’être affiché.</p>
           <div class="hero-boutons">
-            <a class="bouton bouton-principal si-code-oui" data-lien="code" href="#installer" rel="noopener" data-t="hero-telecharger">Télécharger gratuitement</a>
+            <a class="bouton bouton-principal si-code-oui" data-lien="code" href="/telecharger/" rel="noopener" data-t="hero-telecharger">Télécharger gratuitement</a>
             <a class="bouton bouton-principal si-code-non" href="#deja" data-t="hero-lire">Lire tout de suite</a>
             <a class="bouton bouton-second si-code-non si-discussion-oui" data-lien="discussion" href="#ensemble" target="_blank" rel="noopener" data-t="avis-discuter">Rejoindre le salon Discord</a>
-            <a class="bouton bouton-lien" href="#installer" data-t="hero-voir">Gratuit ? Disponible quand ?</a>
+            <a class="bouton bouton-lien" href="#installer" data-t="hero-voir">Gratuit ? Sur quel ordinateur ?</a>
           </div>
           <p class="note hero-note si-code-non si-discussion-oui" data-t="hero-discord">Discord : un salon de discussion, pour parler du projet directement avec son auteur.</p>
         </div>
@@ -209,13 +209,13 @@
               <p data-t="q-5-p">Créez un compte sur platform.claude.com, ajoutez du crédit, puis créez une clé API. Collez-la dans Éperon : elle est essayée aussitôt.</p>
             </details>
             <details>
-              <summary><h3 data-t="q-3-t">Disponible quand ?</h3></summary>
-              <p data-t="q-3-p">Bientôt. Une appli à ouvrir d’un double-clic est en préparation. La version Windows n’a pas encore été essayée sur un vrai PC.</p>
+              <summary><h3 data-t="q-3-t">Sur quel ordinateur ?</h3></summary>
+              <p data-t="q-3-p">Mac, Windows et Linux. C’est la version 0.2, un premier essai public : des fonctions manquent encore.</p>
             </details>
           </div>
           <div class="suite si-code-oui">
-            <a class="bouton bouton-principal" data-lien="code" href="#installer" rel="noopener" data-t="inst-bouton">Télécharger gratuitement</a>
-            <p class="note" data-t="inst-bouton-note">Le lien ouvre le code et son guide d’installation.</p>
+            <a class="bouton bouton-principal" data-lien="code" href="/telecharger/" rel="noopener" data-t="inst-bouton">Télécharger gratuitement</a>
+            <p class="note" data-t="inst-bouton-note">Gratuit, pour Mac, Windows et Linux.</p>
           </div>
           <p class="bientot si-code-non" data-t="inst-bientot">À l’ouverture du téléchargement, le lien sera publié sur cette page et annoncé dans le salon Discord.</p>
           <!-- Être prévenu par courriel : le champ de la page (reglages.js, adresseListe). Rien ne se perd pendant l'envoi (page.js). -->
@@ -240,13 +240,13 @@
               <summary><h3 data-t="inst-pli">Pour les utilisateurs avancés</h3></summary>
               <div class="pli-corps">
                 <h4 data-t="inst-2-t">Où on en est aujourd’hui</h4>
-                <p data-t="inst-2-p">Rien n’est encore à télécharger. Une appli à ouvrir d’un double-clic est en préparation. Une installation pour utilisateurs avancés, avec Docker (un outil de développeur), est écrite mais pas encore essayée de bout en bout. La version Windows n’a pas encore été essayée sur un vrai PC.</p>
+                <p data-t="inst-2-p">L’appli se télécharge, en version 0.2. Une installation pour utilisateurs avancés, avec Docker (un outil de développeur), est écrite mais pas encore essayée de bout en bout.</p>
                 <h4 data-t="inst-0-t">Le harnais</h4>
                 <p data-t="inst-0-p">Éperon ne fournit pas l’IA : c’est un harnais d’échecs. Il transmet à Claude, que vous branchez vous-même, le calcul du moteur et vos parties, et relit chaque réponse avant de l’afficher.</p>
                 <h4 data-t="inst-3-t">Le coach complet demande une clé</h4>
                 <p data-t="inst-3-p">Sans clé, un coach simple répond, gratuitement. Avec une clé API Anthropic, c’est le coach complet : vos questions et les positions concernées sont alors envoyées à Anthropic, que vous payez directement. Le branchement d’une autre IA est construit, pas encore essayé.</p>
                 <h4 data-t="inst-1-t">Gratuit, et le code sera visible par tous</h4>
-                <p data-t="inst-1-p">Le code sera publié : chacun pourra le lire et le faire tourner chez soi. La licence n’est pas encore publiée.</p>
+                <p data-t="inst-1-p">Le code sera publié : chacun pourra le lire et le faire tourner chez soi. La licence, PolyForm Noncommercial 1.0.0, est fournie avec l’appli.</p>
                 <h4 data-t="inst-5-t">Bientôt : votre vrai échiquier</h4>
                 <p data-t="inst-5-p">Jouer sur un échiquier connecté, les pièces en main. Le branchement du DGT Pegasus est écrit ; il sera essayé sur un vrai plateau avant d’être annoncé.</p>
                 <h4 data-t="inst-4-t">Sur votre téléphone, à la maison</h4>
