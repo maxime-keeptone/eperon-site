@@ -138,10 +138,10 @@
   cursor: grabbing;
 }
 .ev-claire {
-  fill: #ecd5b0;
+  fill: #ece4d3;
 }
 .ev-foncee {
-  fill: #b0835a;
+  fill: #6a7f98;
 }
 .ev-repere {
   font-family: var(--font-body);
@@ -153,13 +153,13 @@
   text-anchor: end;
 }
 .ev-sur-claire {
-  fill: #b0835a;
+  fill: #6a7f98;
 }
 .ev-sur-foncee {
-  fill: #ecd5b0;
+  fill: #ece4d3;
 }
 .ev-choisie {
-  fill: rgba(159, 208, 107, 0.55);
+  fill: rgba(218, 140, 86, 0.55);
 }
 .ev-cible {
   fill: rgba(29, 24, 20, 0.24);
@@ -266,7 +266,7 @@
   display: none;
 }
 .ev-bouton:hover {
-  background: rgba(129, 182, 76, 0.24);
+  background: rgba(238, 231, 216, 0.12);
 }
 .ev-suivant::after {
   content: ' ›';

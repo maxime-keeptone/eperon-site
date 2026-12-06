@@ -1,22 +1,22 @@
-/* Page d'accueil d'Éperon — mêmes couleurs que l'appli (frontend/src/design/tokens.css, thème « bois foncé »). */
+/* Page d'accueil d'Éperon — mêmes couleurs que l'appli (frontend/src/design/themes.css, thème « Éperon » : bleu nuit, crème, cuivre). */
 :root {
   color-scheme: dark;
-  --bg: #1d1814;
-  --surface: rgba(255, 238, 214, 0.045);
-  --surface-strong: rgba(255, 238, 214, 0.075);
-  --border: rgba(255, 236, 210, 0.09);
-  --border-strong: rgba(255, 236, 210, 0.16);
-  --text: #f3ede5;
-  --text-2: #d3c9bc;
-  --text-3: #b7ab9c;
-  /* Le vert des boutons : assez foncé pour que le blanc s'y lise (4,5 pour 1 au moins), même au survol. */
-  --accent: #44801f;
-  --accent-hover: #3f781c;
-  --accent-press: #386c19;
-  --accent-edge: #2a5412;
-  --accent-text: #9fd06b;
-  --accent-soft: rgba(129, 182, 76, 0.16);
-  --danger: #e5675d;
+  --bg: #111a2a;
+  --surface: rgba(238, 231, 216, 0.05);
+  --surface-strong: rgba(238, 231, 216, 0.085);
+  --border: rgba(238, 231, 216, 0.09);
+  --border-strong: rgba(238, 231, 216, 0.17);
+  --text: #eee7d8;
+  --text-2: #bcc4d1;
+  --text-3: #97a3b6;
+  /* Le cuivre des boutons, celui de l'appli : le crème s'y lit (4,5 pour 1 au moins), même au survol. */
+  --accent: #a35c30;
+  --accent-hover: #9a562c;
+  --accent-press: #93522a;
+  --accent-edge: #a35c30;
+  --accent-text: #d68a57;
+  --accent-soft: rgba(238, 231, 216, 0.08);
+  --danger: #ef7b71;
   --font-title: ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --r-md: 10px;
@@ -30,7 +30,7 @@
   --t-petit: 15px;
   --t-chapo: 19px; /* la phrase d'entrée d'une page : un cran au-dessus du texte courant */
   --lecture: 640px; /* la largeur de lecture des textes longs, partout la même */
-  --focus-ring: 0 0 0 3px rgba(159, 208, 107, 0.65);
+  --focus-ring: 0 0 0 3px rgba(218, 140, 86, 0.7);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -52,7 +52,7 @@ body {
   line-height: 1.45;
   color: var(--text);
   background-color: var(--bg);
-  background-image: radial-gradient(120% 80% at 50% -10%, rgba(120, 78, 40, 0.22), transparent 60%);
+  background-image: none;
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
@@ -86,7 +86,7 @@ a {
   text-decoration: none;
 }
 :focus-visible {
-  outline: 3px solid rgba(159, 208, 107, 0.75);
+  outline: 3px solid rgba(218, 140, 86, 0.75);
   outline-offset: 3px;
   border-radius: var(--r-md);
 }
@@ -168,7 +168,7 @@ img {
 }
 .bouton-principal {
   background: var(--accent);
-  color: #fff;
+  color: #fff8ee;
   box-shadow: 0 3px 0 var(--accent-edge);
 }
 .bouton-principal:hover {
@@ -188,7 +188,7 @@ img {
   color: var(--accent-text);
 }
 .bouton-second:hover {
-  background: rgba(129, 182, 76, 0.24);
+  background: rgba(238, 231, 216, 0.12);
 }
 .bouton-lien {
   justify-content: flex-start;
@@ -205,7 +205,7 @@ img {
   line-height: 1;
 }
 .bouton-lien:hover {
-  color: #b7e086;
+  color: #da8c56;
 }
 
 /* ---- Les rubriques : le titre à gauche, le contenu à droite (ordinateur) ---- */
@@ -506,7 +506,7 @@ h1 {
   position: absolute;
   inset: 8% 6% 12%;
   z-index: -1;
-  background: radial-gradient(closest-side, rgba(129, 182, 76, 0.2), transparent);
+  background: none;
   filter: blur(40px);
 }
 .fenetre {
@@ -720,7 +720,7 @@ h1 {
   position: absolute;
   inset: 10% 0;
   z-index: -1;
-  background: radial-gradient(closest-side, rgba(129, 182, 76, 0.22), transparent);
+  background: none;
   filter: blur(48px);
 }
 /* Téléphone : l'échiquier se serre un peu contre la phrase, pour tenir dans l'écran avec son bouton. */
@@ -1194,7 +1194,7 @@ h1 {
   width: 22px;
   height: 22px;
   margin: 1px 0 0;
-  accent-color: #81b64c;
+  accent-color: #a35c30;
 }
 
 /* « Pourquoi c'est différent » vit dans le haut de page : le cadre du haut de page donne déjà les marges. */

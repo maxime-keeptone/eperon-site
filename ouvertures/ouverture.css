@@ -51,7 +51,7 @@
   position: absolute;
   inset: 10% 0;
   z-index: -1;
-  background: radial-gradient(closest-side, rgba(129, 182, 76, 0.22), transparent);
+  background: none;
   filter: blur(48px);
 }
 .ouv-secours {
@@ -85,13 +85,13 @@
   height: 100%;
 }
 .ouv-claire {
-  fill: #ecd5b0;
+  fill: #ece4d3;
 }
 .ouv-foncee {
-  fill: #b0835a;
+  fill: #6a7f98;
 }
 .ouv-marque {
-  fill: rgba(159, 208, 107, 0.55);
+  fill: rgba(218, 140, 86, 0.55);
 }
 /* Les repères : les mêmes que sur l'accueil, discrets, de la couleur de la case d'en face. */
 .ouv-repere {
@@ -104,10 +104,10 @@
   text-anchor: end;
 }
 .ouv-sur-claire {
-  fill: #b0835a;
+  fill: #6a7f98;
 }
 .ouv-sur-foncee {
-  fill: #ecd5b0;
+  fill: #ece4d3;
 }
 
 /* Les boutons, juste sous le plateau : ils ne bougent jamais d'un coup à l'autre. */
@@ -161,7 +161,7 @@
   transition: background-color 120ms var(--ease);
 }
 .ouv-bouton:hover {
-  background: rgba(129, 182, 76, 0.24);
+  background: rgba(238, 231, 216, 0.12);
 }
 .ouv-precedent::before {
   content: '‹ ';
@@ -477,7 +477,7 @@
   touch-action: manipulation;
 }
 .ouv-voir:hover {
-  background: rgba(129, 182, 76, 0.24);
+  background: rgba(238, 231, 216, 0.12);
 }
 .ouv-retour {
   display: block;
