@@ -1,4 +1,4 @@
-/* Page d'accueil d'Éperon — mêmes couleurs que l'appli (frontend/src/design/themes.css, thème « Éperon » : bleu nuit, crème, cuivre). */
+/* Page d'accueil d'Éperon — mêmes couleurs que l'appli (frontend/src/design/themes.css, thème « Éperon » : bleu nuit et crème ; les boutons gardent le vert de l'appli, choix de Maxime le 6 déc.). */
 :root {
   color-scheme: dark;
   --bg: #111a2a;
@@ -9,13 +9,13 @@
   --text: #eee7d8;
   --text-2: #bcc4d1;
   --text-3: #97a3b6;
-  /* Le cuivre des boutons, celui de l'appli : le crème s'y lit (4,5 pour 1 au moins), même au survol. */
-  --accent: #a35c30;
-  --accent-hover: #9a562c;
-  --accent-press: #93522a;
-  --accent-edge: #a35c30;
-  --accent-text: #d68a57;
-  --accent-soft: rgba(238, 231, 216, 0.08);
+  /* Le vert des boutons : assez foncé pour que le blanc s'y lise (4,5 pour 1 au moins), même au survol. */
+  --accent: #387a20;
+  --accent-hover: #3f8726;
+  --accent-press: #316c1c;
+  --accent-edge: #285c16;
+  --accent-text: #95d46c;
+  --accent-soft: rgba(120, 190, 80, 0.16);
   --danger: #ef7b71;
   --font-title: ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -30,7 +30,7 @@
   --t-petit: 15px;
   --t-chapo: 19px; /* la phrase d'entrée d'une page : un cran au-dessus du texte courant */
   --lecture: 640px; /* la largeur de lecture des textes longs, partout la même */
-  --focus-ring: 0 0 0 3px rgba(218, 140, 86, 0.7);
+  --focus-ring: 0 0 0 3px rgba(149, 212, 108, 0.65);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -86,7 +86,7 @@ a {
   text-decoration: none;
 }
 :focus-visible {
-  outline: 3px solid rgba(218, 140, 86, 0.75);
+  outline: 3px solid rgba(149, 212, 108, 0.75);
   outline-offset: 3px;
   border-radius: var(--r-md);
 }
@@ -168,8 +168,8 @@ img {
 }
 .bouton-principal {
   background: var(--accent);
-  color: #fff8ee;
-  box-shadow: none; /* le bouton cuivre est plat, comme dans l'appli */
+  color: #fff;
+  box-shadow: none; /* bouton plat */
 }
 .bouton-principal:hover {
   background: var(--accent-hover);
@@ -188,7 +188,7 @@ img {
   color: var(--accent-text);
 }
 .bouton-second:hover {
-  background: rgba(238, 231, 216, 0.12);
+  background: rgba(120, 190, 80, 0.24);
 }
 .bouton-lien {
   justify-content: flex-start;

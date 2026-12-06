@@ -159,7 +159,7 @@
   fill: #ece4d3;
 }
 .ev-choisie {
-  fill: rgba(218, 140, 86, 0.55);
+  fill: rgba(149, 212, 108, 0.55);
 }
 .ev-cible {
   fill: rgba(13, 21, 34, 0.3);
@@ -266,7 +266,7 @@
   display: none;
 }
 .ev-bouton:hover {
-  background: rgba(238, 231, 216, 0.12);
+  background: rgba(120, 190, 80, 0.24);
 }
 .ev-suivant::after {
   content: ' ›';

@@ -91,7 +91,7 @@
   fill: #6a7f98;
 }
 .ouv-marque {
-  fill: rgba(218, 140, 86, 0.55);
+  fill: rgba(149, 212, 108, 0.55);
 }
 /* Les repères : les mêmes que sur l'accueil, discrets, de la couleur de la case d'en face. */
 .ouv-repere {
@@ -161,7 +161,7 @@
   transition: background-color 120ms var(--ease);
 }
 .ouv-bouton:hover {
-  background: rgba(238, 231, 216, 0.12);
+  background: rgba(120, 190, 80, 0.24);
 }
 .ouv-precedent::before {
   content: '‹ ';
@@ -477,7 +477,7 @@
   touch-action: manipulation;
 }
 .ouv-voir:hover {
-  background: rgba(238, 231, 216, 0.12);
+  background: rgba(120, 190, 80, 0.24);
 }
 .ouv-retour {
   display: block;
