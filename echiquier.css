@@ -162,12 +162,12 @@
   fill: rgba(218, 140, 86, 0.55);
 }
 .ev-cible {
-  fill: rgba(29, 24, 20, 0.24);
+  fill: rgba(13, 21, 34, 0.3);
   pointer-events: none;
 }
 .ev-cible.ev-prise {
   fill: none;
-  stroke: rgba(29, 24, 20, 0.24);
+  stroke: rgba(13, 21, 34, 0.3);
   stroke-width: 10;
 }
 .ev-piece {
