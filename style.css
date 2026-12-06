@@ -335,6 +335,25 @@ figcaption,
 .encart-note {
   margin-top: 12px;
 }
+/* Profs et clubs : Discord passe en premier. Au téléphone, les boutons s'empilent : le mot sur Discord reste juste
+   sous son bouton, et « Télécharger » vient après lui. */
+@media (max-width: 639px) {
+  .encart-discord-premier {
+    display: flex;
+    flex-direction: column;
+  }
+  .encart-discord-premier .ouv-encart-bouton {
+    display: contents;
+  }
+  .encart-discord-premier .ouv-encart-bouton .bouton {
+    align-self: flex-start;
+    margin-top: 20px;
+  }
+  .encart-discord-premier .ouv-encart-bouton .bouton + .bouton {
+    order: 1;
+    margin-top: 16px;
+  }
+}
 
 /* ---- Le pied ---- */
 .pied {

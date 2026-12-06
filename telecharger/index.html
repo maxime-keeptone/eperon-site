@@ -23,7 +23,7 @@
     <meta property="og:image" content="https://eperon.io/images/partage.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Le logo d’Éperon et la phrase « Un coach d’échecs rien que pour toi. »" />
+    <meta property="og:image:alt" content="Le logo d’Éperon, coach d’échecs, et l’adresse eperon.io." />
     <meta property="og:locale" content="fr_FR" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/images/icone-64.png" type="image/png" />
@@ -71,7 +71,7 @@
       </section>
 
       <!-- Télécharger : UN gros bouton, déjà choisi pour l'ordinateur du visiteur (telecharger.js), façon Chrome, Zed, Notion.
-           Sans programme : trois gros boutons simples, Windows, Mac, Linux, et « Mac d'avant 2020 ? » en petit.
+           Sans programme : trois gros boutons simples, Windows, Mac, Linux, et la ligne « Mac avec processeur Intel ? » en petit.
            Les adresses : la dernière version publiée du dépôt public eperon-versions, sous des noms sans numéro (voir LISEZ-MOI).
            Les tailles : écrites UNE seule fois, dans la liste « Un autre ordinateur ? » plus bas (balises data-taille) ;
            telecharger.js recopie celle du système reconnu sous le gros bouton. -->
@@ -79,8 +79,11 @@
         <!-- Avec programme : le bouton du système reconnu (rempli par telecharger.js). -->
         <div class="tel-un" id="tel-un" hidden>
           <a class="bouton bouton-principal tel-gros" id="tel-gros" href="https://github.com/maxime-keeptone/eperon-versions/releases/latest/download/Eperon-win-x64.exe">Télécharger pour Windows</a>
-          <p class="tel-infos">Gratuit · Version 0.2 · <span id="tel-taille"></span></p>
-          <p class="tel-infos tel-intel" id="tel-intel" hidden>Mac d’avant 2020 (processeur Intel)&nbsp;? <a href="https://github.com/maxime-keeptone/eperon-versions/releases/latest/download/Eperon-mac-x64.dmg">Prenez cette version.</a></p>
+          <p class="tel-infos">Gratuit · <span id="tel-taille"></span></p>
+          <div class="tel-intel" id="tel-intel" hidden>
+            <p class="tel-infos">Mac avec processeur Intel&nbsp;? <a href="https://github.com/maxime-keeptone/eperon-versions/releases/latest/download/Eperon-mac-x64.dmg">Télécharger la version Intel</a></p>
+            <p class="tel-infos">Pour le savoir&nbsp;: menu Pomme › À propos de ce Mac, ligne «&nbsp;Puce&nbsp;» (puce Apple) ou «&nbsp;Processeur&nbsp;» (Intel).</p>
+          </div>
         </div>
         <!-- Sans programme : trois gros boutons. telecharger.js les cache. -->
         <div class="tel-trois" id="tel-trois">
@@ -89,7 +92,8 @@
             <a class="bouton bouton-principal tel-gros" href="https://github.com/maxime-keeptone/eperon-versions/releases/latest/download/Eperon-mac-arm64.dmg" aria-label="Télécharger pour Mac">Mac</a>
             <a class="bouton bouton-principal tel-gros" href="https://github.com/maxime-keeptone/eperon-versions/releases/latest/download/Eperon-linux-x86_64.AppImage" aria-label="Télécharger pour Linux">Linux</a>
           </div>
-          <p class="tel-infos">Gratuit · Version 0.2 · <a href="https://github.com/maxime-keeptone/eperon-versions/releases/latest/download/Eperon-mac-x64.dmg">Mac d’avant 2020&nbsp;?</a></p>
+          <p class="tel-infos">Gratuit · Mac avec processeur Intel&nbsp;? <a href="https://github.com/maxime-keeptone/eperon-versions/releases/latest/download/Eperon-mac-x64.dmg">Télécharger la version Intel</a></p>
+          <p class="tel-infos">Pour le savoir&nbsp;: menu Pomme › À propos de ce Mac, ligne «&nbsp;Puce&nbsp;» (puce Apple) ou «&nbsp;Processeur&nbsp;» (Intel).</p>
         </div>
         <!-- La liste complète : le seul endroit des précisions (64 bits, AppImage, .deb, versions de macOS) et des tailles. -->
         <details class="tel-autre" id="tel-autre">
@@ -104,17 +108,17 @@
             </li>
             <li class="tel-ligne" data-systeme="mac-arm">
               <div class="tel-texte">
-                <h3>Mac récent (puce Apple)</h3>
+                <h3>Mac avec puce Apple</h3>
                 <p>Puce M1 ou plus récente · macOS 12 ou plus récent · <span data-taille="mac-arm">643 Mo</span></p>
               </div>
-              <a class="tel-lien" href="https://github.com/maxime-keeptone/eperon-versions/releases/latest/download/Eperon-mac-arm64.dmg" aria-label="Télécharger pour Mac récent, puce Apple">Télécharger</a>
+              <a class="tel-lien" href="https://github.com/maxime-keeptone/eperon-versions/releases/latest/download/Eperon-mac-arm64.dmg" aria-label="Télécharger pour Mac avec puce Apple">Télécharger</a>
             </li>
             <li class="tel-ligne" data-systeme="mac-intel">
               <div class="tel-texte">
-                <h3>Mac d’avant 2020 (processeur Intel)</h3>
+                <h3>Mac avec processeur Intel</h3>
                 <p>macOS 12 ou plus récent · <span data-taille="mac-intel">651 Mo</span></p>
               </div>
-              <a class="tel-lien" href="https://github.com/maxime-keeptone/eperon-versions/releases/latest/download/Eperon-mac-x64.dmg" aria-label="Télécharger pour Mac d’avant 2020, processeur Intel">Télécharger</a>
+              <a class="tel-lien" href="https://github.com/maxime-keeptone/eperon-versions/releases/latest/download/Eperon-mac-x64.dmg" aria-label="Télécharger pour Mac avec processeur Intel">Télécharger</a>
             </li>
             <li class="tel-ligne" data-systeme="linux">
               <div class="tel-texte">
@@ -159,8 +163,8 @@
               <p>Éperon n’est pas encore signé pour Windows&nbsp;: Windows ne sait pas qui l’a publié. Continuez seulement si le fichier vient de cette page.</p>
             </div>
           </details>
-          <details data-systeme="linux" data-titre="Installer sur Linux">
-            <summary><h3>Installer sur Linux</h3></summary>
+          <details data-systeme="linux" data-titre="Installer sur Linux (AppImage)">
+            <summary><h3>Installer sur Linux (AppImage)</h3></summary>
             <div class="tel-pli-corps">
               <ol class="tel-gestes">
                 <li><span class="numero" aria-hidden="true">1</span><span>Faites un clic droit sur le fichier téléchargé, ouvrez ses <span class="tel-libelle">Propriétés</span> et autorisez-le à se lancer comme un programme.</span></li>

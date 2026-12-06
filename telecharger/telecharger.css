@@ -58,6 +58,9 @@
 .tel-infos + .tel-infos {
   margin-top: 4px;
 }
+.tel-intel > .tel-infos:first-child {
+  margin-top: 4px;
+}
 .tel-infos a,
 .tel-lien {
   color: var(--accent-text);
@@ -185,6 +188,10 @@
 .tel-pli-corps > p {
   margin: 0;
   text-wrap: pretty;
+}
+/* La remarque qui suit les étapes : séparée d'elles par de l'air, pour ne pas se lire comme la fin de l'étape 2. */
+.tel-pli-corps > .tel-gestes + p {
+  margin-top: 16px;
 }
 .tel-pli-corps > * + * {
   margin-top: 10px;

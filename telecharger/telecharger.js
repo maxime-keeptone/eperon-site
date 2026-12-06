@@ -1,6 +1,6 @@
 // La page « Télécharger » : UN gros bouton, déjà choisi pour l'ordinateur du visiteur (façon Chrome, Zed, Notion),
 // et les gestes d'installation de ce système juste dessous ; ceux des autres ordinateurs restent pliés.
-// Sans ce programme : trois gros boutons (Windows, Mac, Linux), « Mac d'avant 2020 ? » en petit, les trois plis fermés.
+// Sans ce programme : trois gros boutons (Windows, Mac, Linux), la ligne « Mac avec processeur Intel ? » en petit, les trois plis fermés.
 // Rien ne part : on lit seulement ce que le navigateur dit de lui-même.
 (function () {
   var un = document.getElementById('tel-un');
@@ -59,8 +59,8 @@
   if (systeme === 'windows') bouton('Télécharger pour Windows', 'windows', false);
   else if (systeme === 'linux') bouton('Télécharger pour Linux', 'linux', false);
   else {
-    // Mac : Chrome et Edge disent quelle puce ; Safari et Firefox non. Sans réponse : la puce Apple (les Mac vendus
-    // depuis 2020), et une petite ligne pour les Mac Intel.
+    // Mac : Chrome et Edge disent quelle puce ; Safari et Firefox non. Sans réponse : la puce Apple (la plupart des Mac
+    // récents), et une petite ligne pour les Mac avec processeur Intel.
     bouton('Télécharger pour Mac', 'mac-arm', true);
     if (donnees && typeof donnees.getHighEntropyValues === 'function') {
       donnees
