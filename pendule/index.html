@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- « …/pendule » sans barre finale : on passe à « …/pendule/ », sinon les chemins relatifs ne marchent pas -->
+  <script>if (!/\/$|\.html$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111a2a">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pendule">
+  <meta name="application-name" content="Pendule Éperon">
+  <meta name="format-detection" content="telephone=no">
+  <title>Pendule d’échecs en ligne, gratuite — Éperon</title>
+  <meta name="description" content="Pendule d’échecs gratuite, entièrement réglable : blitz, rapide, Fischer, Bronstein, délai, handicap, périodes. Sans compte, sans pub, marche sans Internet.">
+  <link rel="canonical" href="https://eperon.io/pendule/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icone-64.png" sizes="64x64" type="image/png">
+  <link rel="icon" href="icone-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="icone-180.png">
+  <!-- Le partage (messageries, réseaux) : l’image doit être une adresse complète -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Éperon">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://eperon.io/pendule/">
+  <meta property="og:title" content="Pendule d’échecs en ligne, gratuite — Éperon">
+  <meta property="og:description" content="Entièrement réglable, sans compte ni pub. S’installe sur l’écran d’accueil et marche sans Internet.">
+  <meta property="og:image" content="https://eperon.io/pendule/partage.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La pendule Éperon sur un téléphone : 3:05 pour les Blancs, 3:34 pour les Noirs">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="pendule.css">
+</head>
+<body>
+  <main class="pendule" id="pendule" data-statut="pret" data-habit="2">
+    <!-- Les fonds : deux plaques fixes et le curseur vert qui glisse de l’une à l’autre -->
+    <div class="fonds" aria-hidden="true">
+      <div class="plaque" id="plaque-1"></div>
+      <div class="plaque" id="plaque-0"></div>
+      <div class="curseur" id="curseur"></div>
+    </div>
+
+    <!-- Le contenu de chaque moitié est posé par pendule.js (construireMoitie) -->
+    <button class="moitie" id="moitie-1" data-joueur="1" type="button"><span class="moitie-dedans"></span></button>
+
+    <!-- La barre : remise à zéro, pause au centre, réglages. Rien ne se pose jamais dessus. -->
+    <nav class="barre" id="barre">
+      <div class="barre-groupe barre-gauche">
+        <img class="barre-signe" src="eperon-tour.png" alt="Éperon" width="26" height="30">
+        <button class="rond" type="button" id="btn-zero" data-t-label="remettreAZero">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>
+        </button>
+      </div>
+      <button class="rond rond-principal" type="button" id="btn-pause" data-t-label="pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ic-pause"><path d="M9 6v12M15 6v12"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ic-lecture"><path d="M8.5 5.8v12.4a.6.6 0 0 0 .9.5l9.6-6.2a.6.6 0 0 0 0-1L9.4 5.3a.6.6 0 0 0-.9.5z"/></svg>
+      </button>
+      <button class="pilule" type="button" id="btn-nouvelle" data-t="nouvellePartieCourt" hidden></button>
+      <div class="barre-groupe barre-droite">
+        <button class="rond" type="button" id="btn-reglages" data-t-label="reglages">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <button class="moitie" id="moitie-0" data-joueur="0" type="button"><span class="moitie-dedans"></span></button>
+  </main>
+
+  <!-- La feuille de réglages : deux niveaux, façon Réglages -->
+  <div class="voile" id="voile" hidden></div>
+  <section class="feuille" id="feuille" role="dialog" aria-modal="true" aria-labelledby="feuille-titre" hidden>
+    <header class="feuille-tete">
+      <span class="poignee" aria-hidden="true"></span>
+      <button type="button" class="lien-retour" id="btn-retour" data-t-label="reglages" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <h2 id="feuille-titre"></h2>
+      <button type="button" class="lien-fort" id="btn-ok" data-t="ok"></button>
+    </header>
+    <!-- Les avis de la feuille (« Cadence retirée · Annuler ») : en haut de la feuille, jamais dessous -->
+    <div class="avis" id="avis" role="status" aria-live="polite" hidden>
+      <span id="avis-texte"></span>
+      <button type="button" class="avis-action" id="avis-action" hidden></button>
+    </div>
+    <div class="feuille-corps" id="feuille-corps"></div>
+  </section>
+  <!-- La question avant de remettre à zéro -->
+  <div class="alerte-fond" id="alerte" hidden>
+    <div class="alerte" role="alertdialog" aria-modal="true" aria-labelledby="alerte-titre" aria-describedby="alerte-texte">
+      <h3 id="alerte-titre" data-t="zeroTitre"></h3>
+      <p id="alerte-texte" data-t="zeroTexte"></p>
+      <div class="alerte-boutons">
+        <button type="button" id="alerte-non" data-t="annuler"></button>
+        <button type="button" id="alerte-oui" class="danger" data-t="remettreAZero"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="pendule.js"></script>
+</body>
+</html>
