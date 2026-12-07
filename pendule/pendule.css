@@ -46,6 +46,11 @@
   --tap: 44px;
   --ecart: 8px;
   --barre: 76px;
+  /* les zones sûres (encoche, barre d’accueil), en variables : les essais peuvent les imiter */
+  --sa-haut: env(safe-area-inset-top, 0px);
+  --sa-droite: env(safe-area-inset-right, 0px);
+  --sa-bas: env(safe-area-inset-bottom, 0px);
+  --sa-gauche: env(safe-area-inset-left, 0px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -93,11 +98,12 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
   display: flex;
   flex-direction: column;
   gap: 0;
+  background: var(--bg); /* Safari teinte ses barres d’après ce fond fixe : tout reste bleu nuit */
   padding:
-    calc(env(safe-area-inset-top) + var(--ecart))
-    calc(env(safe-area-inset-right) + var(--ecart))
-    calc(env(safe-area-inset-bottom) + var(--ecart))
-    calc(env(safe-area-inset-left) + var(--ecart));
+    calc(var(--sa-haut) + var(--ecart))
+    calc(var(--sa-droite) + var(--ecart))
+    calc(var(--sa-bas) + var(--ecart))
+    calc(var(--sa-gauche) + var(--ecart));
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
@@ -243,7 +249,7 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
   --dp: 0.27em;
   --r-moitie: 34px;
   --tour-ecart: 11px;
-  --couleur-temps-repos: rgba(238, 231, 216, 0.84);
+  --couleur-temps-repos: rgba(246, 241, 230, 0.95);
   --ecart: 10px;
   --barre: 84px;
 }
@@ -434,8 +440,13 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 .barre {
   position: relative;
   flex: 0 0 var(--barre);
+  height: var(--barre);
   display: grid;
   grid-template-columns: 1fr auto 1fr;
+  /* Safari (iPhone) n’étire pas la rangée de la grille à la hauteur de la barre :
+     on centre la rangée elle-même, sinon les touches collent à la plaque du haut */
+  grid-template-rows: auto;
+  align-content: center;
   align-items: center;
   padding: 0;
 }
@@ -521,12 +532,12 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
   background: linear-gradient(180deg, #6e2a28 0%, #5f2322 50%, #521d1d 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.5), 0 20px 34px -14px rgba(0, 0, 0, 0.65);
 }
+/* le gagnant : un titre, pas un bouton (le seul bouton vert est « Nouvelle partie ») */
 .moitie.gagnant .annonce {
-  color: #fbf7ee;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: var(--accent);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  color: var(--accent-text);
+  font-size: min(24px, 6.2cqw);
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 .pendule[data-statut="drapeau"] .moitie.gagnant .temps { opacity: 0.6; }
 
@@ -565,6 +576,7 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
   #moitie-1 .moitie-dedans { transform: none; }
   .barre {
     flex: 0 0 var(--barre);
+    height: auto;
     grid-template-columns: none;
     grid-template-rows: 1fr auto 1fr;
     justify-items: center;
@@ -921,21 +933,21 @@ button.ligne:active { background: var(--touch-press); }
 .rangee {
   position: relative;
   display: grid;
-  grid-template-columns: 84px 1fr;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px 8px 16px;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  padding: 10px 12px 10px 16px;
 }
 .rangee + .rangee::before, .rangee + .ligne::before {
   content: ""; position: absolute; top: 0; left: 16px; right: 0; height: 1px; background: var(--separator);
 }
 .rangee-nom { font-size: 15px; font-weight: 600; color: var(--text-2); }
-.rangee-puces { display: flex; flex-wrap: wrap; gap: 6px; }
+/* quatre colonnes égales : les tuiles d’une famille tiennent toujours sur une ligne */
+.rangee-puces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .rangee .cadence {
-  flex: 0 0 auto;
-  min-width: 64px;
+  min-width: 0;
   min-height: var(--tap);
-  padding: 0 12px;
+  padding: 0 4px;
+  justify-content: center;
   border-radius: 22px;
   flex-direction: row;
   font-size: 16px; font-weight: 650;
@@ -943,7 +955,7 @@ button.ligne:active { background: var(--touch-press); }
   white-space: nowrap;
 }
 .rangee .cadence.choisie { background: var(--accent); color: #fbf7ee; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18); }
-.ligne-lien .ligne-valeur { font-size: 15px; max-width: 46%; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.raccourcis { margin: 22px 16px 0; font-size: 13px; line-height: 1.4; color: var(--text-3); text-align: center; }
 .chevron { width: 18px; height: 18px; color: var(--text-3); flex: 0 0 18px; }
 .chevron svg { width: 18px; height: 18px; stroke-width: 2.2; }
 .ligne-bouton { text-align: left; min-height: var(--tap); justify-content: center; }
@@ -970,11 +982,77 @@ button.ligne:active { background: var(--touch-press); }
 
 /* Petits écrans (360, 375) : rien ne touche le bord */
 @media (max-width: 380px) {
-  .rangee { grid-template-columns: 1fr; gap: 6px; padding: 10px 12px 10px 16px; }
-  .rangee .cadence { min-width: 60px; padding: 0 10px; }
   .feuille-corps { padding-left: 12px; padding-right: 12px; }
   .segments-large button { font-size: 14px; padding: 0 4px; }
 }
+
+
+/* ───────────── La mise en page se calcule sur la place réelle (pendule.js, ajusterChiffres) ───────────── */
+.pendule[data-habit="2"].mesuree .temps { font-size: var(--taille-chiffres) !important; }
+.pendule .temps.sonde, .pendule[data-habit].mesuree .temps.sonde {
+  position: absolute; left: 0; top: 0;
+  font-size: 100px !important;
+  visibility: hidden; pointer-events: none;
+}
+/* la hauteur manque : les petits textes du haut et du bas de la plaque se retirent */
+.pendule.serre .moitie-haut, .pendule.serre .moitie-bas { display: none; }
+.pendule.serre .moitie-dedans { grid-template-rows: 1fr; }
+
+/* La ligne fine de l’écran prêt (plein écran, installation) : sous la plaque du bas, jamais par-dessus */
+.astuce {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  min-height: 44px;
+  padding: 0 0 0 14px;
+  border-radius: 14px;
+  background: rgba(238, 231, 216, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(238, 231, 216, 0.08);
+}
+.astuce-ouvrir {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px;
+  color: var(--text-2);
+  text-align: left;
+}
+.astuce-ouvrir svg { width: 18px; height: 18px; flex: 0 0 18px; color: var(--accent-text); }
+.astuce-ouvrir span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.astuce-fermer { flex: 0 0 44px; height: 44px; display: grid; place-items: center; color: var(--text-3); }
+.astuce-fermer svg { width: 16px; height: 16px; }
+@media (orientation: landscape) and (max-height: 520px) { .astuce { display: none !important; } }
+
+/* « Écouter » : trois touches qui ne restent pas enfoncées */
+.segments-simples button:active { background: var(--accent); color: #fbf7ee; }
+
+/* L’explication du plein écran sur iPhone, en trois pas */
+.plein-intro { margin: 14px 4px 18px; font-size: 15px; line-height: 1.45; color: var(--text-2); }
+.pas { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pas-un {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--surface-solid);
+}
+.pas-numero {
+  flex: 0 0 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--accent); color: #fbf7ee;
+  font-size: 14px; font-weight: 700;
+}
+.pas-icone {
+  flex: 0 0 44px; height: 44px; border-radius: 11px;
+  display: grid; place-items: center;
+  background: rgba(238, 231, 216, 0.08);
+  color: #4c9bff; /* le bleu des boutons de Safari, pour qu’on les reconnaisse */
+}
+.pas-icone svg { width: 26px; height: 26px; stroke-width: 1.8; }
+.pas-icone img { width: 34px; height: 34px; border-radius: 8px; }
+.pas-un .ligne-titre { font-size: 16px; font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

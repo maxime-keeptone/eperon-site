@@ -67,6 +67,17 @@
     </nav>
 
     <button class="moitie" id="moitie-0" data-joueur="0" type="button"><span class="moitie-dedans"></span></button>
+
+    <!-- Une ligne fine, une seule fois, sur l’écran prêt : comment avoir le plein écran (iPhone) ou installer (Chrome) -->
+    <div class="astuce" id="astuce" hidden>
+      <button type="button" class="astuce-ouvrir" id="astuce-ouvrir">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11"/><path d="M8 7l4-3.6L16 7"/><path d="M8.5 10.5H7a1.8 1.8 0 0 0-1.8 1.8v6.4A1.8 1.8 0 0 0 7 20.5h10a1.8 1.8 0 0 0 1.8-1.8v-6.4a1.8 1.8 0 0 0-1.8-1.8h-1.5"/></svg>
+        <span id="astuce-texte"></span>
+      </button>
+      <button type="button" class="astuce-fermer" id="astuce-fermer" data-t-label="fermer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>
+      </button>
+    </div>
   </main>
 
   <!-- La feuille de réglages : deux niveaux, façon Réglages -->
@@ -99,6 +110,7 @@
     </div>
   </div>
 
+  <script src="sons.js"></script>
   <script src="pendule.js"></script>
 </body>
 </html>

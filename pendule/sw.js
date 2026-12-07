@@ -1,12 +1,13 @@
 /* Garde la pendule pour l’ouvrir sans Internet.
    Tous les chemins sont relatifs : posée dans /pendule/, elle ne garde que /pendule/ (sa portée).
    Réseau d’abord (toujours la dernière version), la copie gardée si le réseau manque. */
-const BOITE = 'eperon-pendule-v5';
+const BOITE = 'eperon-pendule-v6';
 const FICHIERS = [
   './',
   'index.html',
   'pendule.css',
   'pendule.js',
+  'sons.js',
   'manifest.webmanifest',
   'eperon-tour.png',
   'eperon-logo.png',

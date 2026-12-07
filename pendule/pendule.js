@@ -63,6 +63,36 @@ const TEXTES = {
   pleinEcran: 'Plein écran',
   signature: 'Éperon, le coach d’échecs gratuit',
   lienEperon: 'https://eperon.io/',
+  // le son
+  son: 'Son',
+  sEcouter: 'Écouter',
+  sVolume: 'Volume',
+  jeuxSons: {
+    bois: ['Bois', 'Un toc mat, comme une pendule mécanique'],
+    clic: ['Clic', 'Sec et court'],
+    cloche: ['Cloche', 'Douce et claire'],
+    goutte: ['Goutte', 'Une goutte d’eau'],
+    numerique: ['Numérique', 'Le bip d’une pendule électronique'],
+    feutre: ['Feutré', 'Grave et discret'],
+    aucun: ['Aucun', 'Silence'],
+  },
+  ecouterCoup: 'Coup',
+  ecouterAlerte: 'Temps faible',
+  ecouterDrapeau: 'Fin',
+  volumes: ['Doux', 'Moyen', 'Fort'],
+  noteIphoneSon: 'Sur iPhone, le son part après votre premier toucher, et le bouton silencieux le coupe.',
+  // le plein écran sur iPhone
+  pleinIntro: 'Sur iPhone, Safari ne laisse pas une page passer en plein écran. Ajoutée à l’écran d’accueil, la pendule s’ouvre en plein écran et marche sans Internet.',
+  pas1: ['Touchez le bouton Partager', 'En bas de Safari. S’il n’est pas visible, touchez d’abord « ··· ».'],
+  pas2: ['Choisissez « Sur l’écran d’accueil »', 'Faites défiler la liste si besoin, puis touchez « Ajouter ».'],
+  pas3: ['Ouvrez « Pendule » depuis l’écran d’accueil', 'Elle s’ouvre en plein écran et marche sans Internet.'],
+  installer: 'Installer sur l’écran d’accueil',
+  installerSous: 'Plein écran, et sans Internet',
+  astuceIphone: 'Plein écran : installez la pendule',
+  astuceInstaller: 'Installez la pendule : plein écran, sans Internet',
+  fermer: 'Fermer',
+  raccourcis: 'Au clavier : Espace joue le coup, P met en pause.',
+  raccourcisPlein: 'Au clavier : Espace joue le coup, P met en pause, F passe en plein écran.',
   // niveau 2 : la cadence personnalisée
   sTemps: 'Temps',
   sMode: 'Mode de temps',
@@ -114,10 +144,12 @@ function cadenceToutePrete(min, ajoutS) {
 
 const REGLAGES_DEPART = {
   cadence: cadenceToutePrete(5, 3),
-  son: true,
+  sons: 'bois', // un des jeux de sons.js, ou 'aucun'
+  volume: 2, // 1 doux · 2 moyen · 3 fort
   vibration: true,
+  astuceFermee: false, // la ligne « plein écran » de l’écran prêt, montrée une seule fois
   alerte: 30, // en secondes ; 0 = pas d’alerte
-  habit: 2, // 1 Sobre · 2 Objet (choisi par Maxime le 7 décembre) · 3 Signature
+  habit: 2, // 2 Objet (choisi par Maxime le 7 décembre) ; 1 et 3 seulement par ?habit= dans l’adresse
   mesCadences: [],
 };
 
@@ -174,6 +206,7 @@ function appuyer(i, { autreDoigt = false } = {}) {
   const t = performance.now();
   if (autreDoigt && t - dernierBasculement < 150) return;
   if (partie.statut === 'pret') {
+    if (astuceAMontrer()) reglages.astuceFermee = true;
     partie.blancs = 1 - i;
     partie.actif = 1 - i;
     partie.statut = 'marche';
@@ -292,31 +325,24 @@ function corriger(i, delta) {
 
 /* ───────────── Le son et la vibration ───────────── */
 let audio = null;
-function note(freq, debut, duree, volume, forme = 'sine') {
-  const o = audio.createOscillator();
-  const g = audio.createGain();
-  o.type = forme;
-  o.frequency.value = freq;
-  g.gain.setValueAtTime(0.0001, debut);
-  g.gain.exponentialRampToValueAtTime(volume, debut + 0.004);
-  g.gain.exponentialRampToValueAtTime(0.0001, debut + duree);
-  o.connect(g).connect(audio.destination);
-  o.start(debut);
-  o.stop(debut + duree + 0.02);
+const VOLUMES = { 1: 0.3, 2: 0.6, 3: 1 };
+function jouerSon(jeu, genre) {
+  if (jeu === 'aucun' || !window.SonsPendule) return;
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === 'suspended') audio.resume();
+    const sortie = audio.createGain();
+    sortie.gain.value = VOLUMES[reglages.volume] || 0.6;
+    sortie.connect(audio.destination);
+    SonsPendule.jouer(audio, sortie, jeu, genre, audio.currentTime + 0.01);
+    window.__dernierSon = `${jeu}:${genre}`; // pour les essais
+  } catch (_) { /* pas de son sur cet appareil : la pendule marche quand même */ }
 }
 function retour(genre) {
   if (reglages.vibration && navigator.vibrate) {
     navigator.vibrate(genre === 'coup' ? 12 : genre === 'alerte' ? [40, 80, 40] : [120, 80, 120, 80, 240]);
   }
-  if (!reglages.son) return;
-  try {
-    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-    if (audio.state === 'suspended') audio.resume();
-    const t = audio.currentTime + 0.005;
-    if (genre === 'coup') { note(1900, t, 0.035, 0.12, 'triangle'); note(620, t, 0.05, 0.1, 'sine'); }
-    if (genre === 'alerte') { note(880, t, 0.12, 0.16); note(880, t + 0.2, 0.12, 0.16); }
-    if (genre === 'drapeau') { note(660, t, 0.22, 0.2); note(660, t + 0.3, 0.22, 0.2); note(523, t + 0.6, 0.5, 0.2); }
-  } catch (_) { /* pas de son sur cet appareil : la pendule marche quand même */ }
+  jouerSon(reglages.sons, genre);
 }
 
 /* ───────────── L’écran reste allumé, le plein écran ───────────── */
@@ -334,8 +360,32 @@ function lacherEcran() {
 /* Ouverte depuis l’écran d’accueil : elle est déjà en plein écran (iPhone le dit par navigator.standalone). */
 const enAppli = navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
 document.documentElement.classList.toggle('appli', enAppli);
+const surIos = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let invitationInstall = null; // l’évènement « beforeinstallprompt » de Chrome, gardé pour le bouton
 function pleinEcranPossible() {
   return !enAppli && !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+}
+async function proposerInstallation() {
+  if (!invitationInstall) return;
+  const ev = invitationInstall;
+  invitationInstall = null;
+  ev.prompt();
+  try { await ev.userChoice; } catch (_) { /* rien */ }
+  reglages.astuceFermee = true;
+  rafraichir();
+  sauver();
+}
+/* Une ligne fine, sous la plaque du bas, sur l’écran prêt : dite une seule fois, jamais par-dessus rien. */
+function astuceAMontrer() {
+  if (enAppli || reglages.astuceFermee || partie.statut !== 'pret' || paysage.matches) return '';
+  if (surIos) return TEXTES.astuceIphone;
+  if (invitationInstall) return TEXTES.astuceInstaller;
+  return '';
+}
+function fermerAstuce() {
+  reglages.astuceFermee = true;
+  rafraichir();
+  sauver();
 }
 function basculerPleinEcran() {
   const dedans = document.fullscreenElement || document.webkitFullscreenElement;
@@ -359,6 +409,12 @@ function charger() {
     const d = JSON.parse(localStorage.getItem(CLE) || 'null');
     if (!d || d.v !== 1) return false;
     reglages = Object.assign(clone(REGLAGES_DEPART), d.reglages);
+    // anciens réglages : « son » coupé devient « Aucun » ; l’habit revient à celui choisi par Maxime
+    if (d.reglages && d.reglages.son === false && !d.reglages.sons) reglages.sons = 'aucun';
+    delete reglages.son;
+    if (!SonsPendule.jeux.includes(reglages.sons)) reglages.sons = reglages.sons === 'aucun' ? 'aucun' : 'bois';
+    if (![1, 2, 3].includes(reglages.volume)) reglages.volume = 2;
+    reglages.habit = 2;
     partie = d.partie;
     // En marche au départ de la page (ou mise en pause par son départ) : pause, et on le dit.
     if (partie && (partie.statut === 'marche' || (partie.statut === 'pause' && partie.pauseAuto))) {
@@ -378,6 +434,20 @@ const racine = $('#pendule');
 const moities = [$('#moitie-0'), $('#moitie-1')];
 const dernier = [{}, {}];
 const paysage = matchMedia('(orientation: landscape) and (max-height: 520px)'); // le même seuil que pendule.css
+
+/* iPhone, pendule ouverte depuis l’écran d’accueil : certaines versions d’iOS donnent à la page une hauteur
+   plus courte que l’écran, et laissent un vide en bas. Dans ce cas seulement, la pendule prend la hauteur
+   de l’écran lui-même (la zone sûre de la barre d’accueil reste respectée par le padding). */
+function recalerHauteur() {
+  if (navigator.standalone !== true) return;
+  const paysageEcran = matchMedia('(orientation: landscape)').matches;
+  const ecran = paysageEcran ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height);
+  const vue = Math.max(window.innerHeight, document.documentElement.clientHeight);
+  const court = ecran > vue + 1;
+  racine.style.height = court ? `${ecran}px` : '';
+  racine.style.bottom = court ? 'auto' : '';
+  if (partie) placerFonds();
+}
 
 function place(i) {
   if (paysage.matches) return i === 1 ? TEXTES.aGauche : TEXTES.aDroite;
@@ -402,7 +472,7 @@ function afficherTemps(t) {
   const r = restants(t);
   const plusGrand = Math.max(r[0], r[1], partie.cadence.joueurs[0].temps, partie.cadence.joueurs[1].temps);
   const taille = plusGrand >= 3600 * SEC ? 'long' : plusGrand >= 600 * SEC ? 'moyen' : 'court';
-  if (racine.dataset.taille !== taille) racine.dataset.taille = taille;
+  if (racine.dataset.taille !== taille) { racine.dataset.taille = taille; ajusterChiffres(); }
   for (const i of [0, 1]) {
     const f = formater(r[i]);
     const faible = partie.statut !== 'pret' && r[i] < 10 * SEC;
@@ -541,6 +611,7 @@ function placerFonds() {
     pl.style.height = `${m.offsetHeight}px`;
     pl.style.setProperty('--case', `${m.offsetWidth / 8}px`);
   }
+  ajusterChiffres();
   const cu = $('#curseur');
   const a = partie.actif === null ? 0 : partie.actif;
   const m = moities[a];
@@ -553,6 +624,68 @@ function placerFonds() {
     : p.statut === 'drapeau' ? 'drapeau'
     : p.statut === 'pause' ? 'pause'
     : moities[a].classList.contains('faible') ? 'faible' : 'marche';
+}
+
+/* La taille des chiffres se calcule sur la place réelle de chaque plaque (largeur ET hauteur, texte le plus
+   long de la cadence compris), la même pour les deux joueurs. Si la hauteur manque, les petits textes du haut
+   et du bas de la plaque se retirent d’eux-mêmes pour laisser la place aux chiffres. */
+const REFERENCES = { court: '0:00', moyen: '00:00', long: '0:00:00' };
+let sonde = null;
+function largeurParEm() {
+  if (!sonde) {
+    sonde = document.createElement('span');
+    sonde.className = 'temps sonde';
+    sonde.setAttribute('aria-hidden', 'true');
+    $('.milieu', moities[0]).appendChild(sonde);
+  }
+  const ref = REFERENCES[racine.dataset.taille] || REFERENCES.court;
+  if (sonde.dataset.ref !== ref) { sonde.innerHTML = enCases(ref); sonde.dataset.ref = ref; }
+  return sonde.getBoundingClientRect().width / 100;
+}
+function placeDansPlaque(m, sansPetits) {
+  const dd = $('.moitie-dedans', m);
+  const st = getComputedStyle(dd);
+  const l = dd.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
+  let h = dd.clientHeight - parseFloat(st.paddingTop) - parseFloat(st.paddingBottom);
+  if (!sansPetits) h -= $('.moitie-haut', m).offsetHeight + $('.moitie-bas', m).offsetHeight;
+  const an = $('[data-role=annonce]', m);
+  if (an.textContent) h -= an.offsetHeight + parseFloat(getComputedStyle(an).marginTop);
+  return [l, h, m.offsetHeight];
+}
+function ajusterChiffres() {
+  if (racine.dataset.habit !== '2' || !moities[0].offsetWidth) { racine.classList.remove('mesuree', 'serre'); return; }
+  const parEm = largeurParEm();
+  if (!parEm) return;
+  const calcul = (sansPetits) => {
+    let fl = Infinity; let fh = Infinity; let ph = Infinity;
+    for (const m of moities) {
+      const [l, h, hp] = placeDansPlaque(m, sansPetits);
+      fl = Math.min(fl, (l * 0.96) / parEm);
+      fh = Math.min(fh, h * 0.98);
+      ph = Math.min(ph, hp);
+    }
+    return { fl, fh, ph };
+  };
+  racine.classList.remove('serre');
+  let c = calcul(false);
+  // la hauteur manque (chiffres plus petits que ce que la largeur permet, et sous 28 % de la plaque) :
+  // les petits textes se retirent
+  // ou bien la largeur manque pour les petits textes (plaques étroites, en paysage) : ils se retirent aussi
+  const tropLarge = moities.some((m) => {
+    const dd = $('.moitie-dedans', m);
+    const st = getComputedStyle(dd);
+    const l = dd.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
+    return ['.moitie-haut', '.moitie-bas'].some((sel) => {
+      const r = $(sel, m);
+      const largeur = [...r.children].reduce((t, x) => t + x.scrollWidth, 0) + 12;
+      return largeur > l + 1;
+    });
+  });
+  const serre = tropLarge || c.fh < Math.min(c.fl, 0.3 * c.ph);
+  if (serre) { racine.classList.add('serre'); c = calcul(true); }
+  const taille = Math.max(12, Math.floor(Math.min(c.fl, c.fh)));
+  racine.style.setProperty('--taille-chiffres', `${taille}px`);
+  racine.classList.add('mesuree');
 }
 
 function appliquerHabit() {
@@ -609,6 +742,9 @@ function rafraichir() {
   bp.title = bp.getAttribute('aria-label');
   $('#btn-zero').disabled = p.statut === 'pret';
   for (const d of dernier) { d.principal = null; d.dixiemes = null; d.faible = null; d.part = null; d.alerte = null; }
+  const astuce = astuceAMontrer();
+  $('#astuce').hidden = !astuce;
+  $('#astuce-texte').textContent = astuce;
   appliquerHabit();
   afficherTemps(performance.now());
   placerFonds();
@@ -754,8 +890,8 @@ function pageUn() {
   }
   const perso = !c.prete && !reglages.mesCadences.some((mc) => memes(stripPrete(mc.cadence), stripPrete(c)));
   h += `<button type="button" class="ligne ligne-lien" data-action="page2">
-      <span class="ligne-texte"><span class="ligne-titre">${TEXTES.cadencePerso}</span></span>
-      <span class="ligne-valeur">${perso ? resumeCadence(c) : ''}</span><span class="chevron">${ICONE_CHEVRON}</span></button>`;
+      <span class="ligne-texte"><span class="ligne-titre">${TEXTES.cadencePerso}</span>${perso ? `<span class="ligne-sous">${resumeCadence(c)}</span>` : ''}</span>
+      <span class="chevron">${ICONE_CHEVRON}</span></button>`;
   h += `</div></div>`;
 
   // Vos cadences (sans doublon d’une cadence toute prête ou déjà gardée)
@@ -775,15 +911,22 @@ function pageUn() {
   }
 
   // Préférences
-  const vib = 'vibrate' in navigator;
   h += `<div class="section"><h3 class="section-titre">${TEXTES.sPreferences}</h3><div class="carte">`;
-  h += interrupteur('son', reglages.son, TEXTES.sons);
-  h += interrupteur('vibration', reglages.vibration && vib, TEXTES.vibration, vib ? '' : TEXTES.vibrationAbsente, !vib);
+  h += ligneLien('sons', TEXTES.son, TEXTES.jeuxSons[reglages.sons][0]);
+  // la vibration n’existe pas pour une page sur iPhone : la ligne n’apparaît que là où elle agit
+  if ('vibrate' in navigator) h += interrupteur('vibration', reglages.vibration, TEXTES.vibration);
   h += segments(TEXTES.alerteFaible, 'alerte', [[0, TEXTES.non], [10, '10 s'], [30, '30 s'], [60, '1 min']], reglages.alerte);
-  h += segments(TEXTES.apparence, 'habit', TEXTES.habits.map((n, k) => [k + 1, n]), reglages.habit || 2);
-  if (pleinEcranPossible()) h += interrupteur('plein', !!(document.fullscreenElement || document.webkitFullscreenElement), TEXTES.pleinEcran);
+  if (!enAppli && surIos) h += ligneLien('plein', TEXTES.pleinEcran, '');
+  else if (pleinEcranPossible()) h += interrupteur('plein', !!(document.fullscreenElement || document.webkitFullscreenElement), TEXTES.pleinEcran);
+  if (!enAppli && invitationInstall) {
+    h += `<button type="button" class="ligne ligne-action" data-action="installer"><span class="action">${ICONE_PLUS}</span>
+      <span class="ligne-texte"><span class="ligne-titre">${TEXTES.installer}</span><span class="ligne-sous">${TEXTES.installerSous}</span></span></button>`;
+  }
   h += `</div></div>`;
 
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    h += `<p class="raccourcis">${pleinEcranPossible() ? TEXTES.raccourcisPlein : TEXTES.raccourcis}</p>`;
+  }
   h += `<a class="signature" href="${TEXTES.lienEperon}" target="_blank" rel="noopener"><img src="eperon-logo.png" alt="Éperon" width="72" height="28"><span>${TEXTES.signature}</span></a>`;
   return h;
 }
@@ -817,13 +960,55 @@ function pageDeux() {
   return h;
 }
 
+function ligneLien(page, titre, valeur) {
+  return `<button type="button" class="ligne ligne-lien" data-action="page" data-page="${page}">
+    <span class="ligne-texte"><span class="ligne-titre">${titre}</span></span>
+    ${valeur ? `<span class="ligne-valeur">${valeur}</span>` : ''}<span class="chevron">${ICONE_CHEVRON}</span></button>`;
+}
+
+function pageSons() {
+  let h = `<div class="section"><h3 class="section-titre">${TEXTES.son}</h3><div class="carte">`;
+  for (const jeu of [...SonsPendule.jeux, 'aucun']) {
+    const [titre, sous] = TEXTES.jeuxSons[jeu];
+    const choisi = reglages.sons === jeu;
+    h += `<button type="button" class="ligne ligne-choix${choisi ? ' choisie' : ''}" data-action="jeu-sons" data-v="${jeu}" aria-pressed="${choisi}">
+      <span class="ligne-texte"><span class="ligne-titre">${titre}</span><span class="ligne-sous">${sous}</span></span><span class="coche">${ICONE_COCHE}</span></button>`;
+  }
+  h += `</div>`;
+  if (surIos) h += `<p class="section-note">${TEXTES.noteIphoneSon}</p>`;
+  h += `</div>`;
+  if (reglages.sons !== 'aucun') {
+    h += `<div class="section"><h3 class="section-titre">${TEXTES.sEcouter}</h3><div class="carte">`;
+    h += `<div class="ligne ligne-colonne"><span class="segments segments-large segments-simples" role="group" aria-label="${TEXTES.sEcouter}">
+      <button type="button" data-action="ecouter" data-g="coup">${TEXTES.ecouterCoup}</button>
+      <button type="button" data-action="ecouter" data-g="alerte">${TEXTES.ecouterAlerte}</button>
+      <button type="button" data-action="ecouter" data-g="drapeau">${TEXTES.ecouterDrapeau}</button></span></div>`;
+    h += segments(TEXTES.sVolume, 'volume', TEXTES.volumes.map((n, k) => [k + 1, n]), reglages.volume);
+    h += `</div></div>`;
+  }
+  return h;
+}
+
+const ICONE_PARTAGER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11"/><path d="M8 7l4-3.6L16 7"/><path d="M8.5 10.5H7a1.8 1.8 0 0 0-1.8 1.8v6.4A1.8 1.8 0 0 0 7 20.5h10a1.8 1.8 0 0 0 1.8-1.8v-6.4a1.8 1.8 0 0 0-1.8-1.8h-1.5"/></svg>';
+const ICONE_AJOUTER = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>';
+function pagePlein() {
+  const pas = [[ICONE_PARTAGER, TEXTES.pas1], [ICONE_AJOUTER, TEXTES.pas2], ['<img src="icone-180.png" alt="" width="34" height="34">', TEXTES.pas3]];
+  let h = `<p class="plein-intro">${TEXTES.pleinIntro}</p><ol class="pas">`;
+  pas.forEach(([icone, [titre, sous]], k) => {
+    h += `<li class="pas-un"><span class="pas-numero">${k + 1}</span><span class="pas-icone">${icone}</span>
+      <span class="ligne-texte"><span class="ligne-titre">${titre}</span><span class="ligne-sous">${sous}</span></span></li>`;
+  });
+  return `${h}</ol>`;
+}
+
+const TITRES_PAGES = () => ({ 1: TEXTES.reglages, 2: TEXTES.cadencePerso, sons: TEXTES.son, plein: TEXTES.pleinEcran });
 function dessinerFeuille() {
   const corps = $('#feuille-corps');
   const defilement = corps.scrollTop;
-  $('#feuille-titre').textContent = pageFeuille === 1 ? TEXTES.reglages : TEXTES.cadencePerso;
+  $('#feuille-titre').textContent = TITRES_PAGES()[pageFeuille];
   $('#btn-retour').hidden = pageFeuille === 1;
   $('#feuille').dataset.page = String(pageFeuille);
-  corps.innerHTML = pageFeuille === 1 ? pageUn() : pageDeux();
+  corps.innerHTML = pageFeuille === 1 ? pageUn() : pageFeuille === 2 ? pageDeux() : pageFeuille === 'sons' ? pageSons() : pagePlein();
   corps.scrollTop = defilement;
 }
 
@@ -843,6 +1028,7 @@ function ouvrirFeuille() {
   if (partie.statut === 'marche') mettreEnPause();
   feuilleOuverte = true;
   pageFeuille = 1;
+  brouillon[0] = brouillon[1] = null; // une saisie refusée ne survit pas à la fermeture : les cases reprennent la vraie cadence
   $('#voile').hidden = false;
   $('#feuille').hidden = false;
   dessinerFeuille();
@@ -905,6 +1091,7 @@ function actionFeuille(el) {
     brouillon[0] = brouillon[1] = null;
     cadenceChangee();
   } else if (a === 'page2') {
+    brouillon[0] = brouillon[1] = null;
     allerPage(2);
   } else if (a === 'mode') {
     c.mode = el.dataset.mode;
@@ -919,14 +1106,25 @@ function actionFeuille(el) {
     if (nom === 'plein') { basculerPleinEcran(); return; }
     if (nom === 'vibration' && !('vibrate' in navigator)) return;
     reglages[nom] = !reglages[nom];
-    if (nom === 'son' && reglages.son) retour('coup');
     if (nom === 'vibration' && reglages.vibration) navigator.vibrate(20);
     rafraichir();
     sauver();
-  } else if (a === 'habit') {
-    reglages.habit = Number(el.dataset.v);
+  } else if (a === 'page') {
+    allerPage(el.dataset.page);
+  } else if (a === 'jeu-sons') {
+    reglages.sons = el.dataset.v;
+    jouerSon(reglages.sons, 'coup'); // on l’entend tout de suite
     rafraichir();
     sauver();
+  } else if (a === 'ecouter') {
+    jouerSon(reglages.sons, el.dataset.g);
+  } else if (a === 'volume') {
+    reglages.volume = Number(el.dataset.v);
+    jouerSon(reglages.sons, 'coup');
+    rafraichir();
+    sauver();
+  } else if (a === 'installer') {
+    proposerInstallation();
   } else if (a === 'alerte') {
     reglages.alerte = Number(el.dataset.v);
     partie.alerteFaite = [false, false];
@@ -1026,6 +1224,16 @@ function brancher() {
   });
   $('#alerte-oui').addEventListener('click', () => { fermerAlerte(); enMarcheAvantQuestion = false; remettreAZero(); });
 
+  $('#astuce-fermer').addEventListener('click', fermerAstuce);
+  $('#astuce-ouvrir').addEventListener('click', () => {
+    if (surIos) { ouvrirFeuille(); allerPage('plein'); reglages.astuceFermee = true; sauver(); } else proposerInstallation();
+  });
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault(); // pas la bannière du navigateur : on le propose nous-mêmes, une fois
+    invitationInstall = e;
+    rafraichir();
+  });
+  window.addEventListener('appinstalled', () => { invitationInstall = null; reglages.astuceFermee = true; rafraichir(); sauver(); });
   $('#btn-ok').addEventListener('click', fermerFeuille);
   $('#btn-retour').addEventListener('click', () => allerPage(1));
   $('#voile').addEventListener('click', fermerFeuille);
@@ -1090,7 +1298,7 @@ if (!partie) partie = nouvellePartie(reglages.cadence);
 {
   // ?habit=1|2|3 dans l’adresse choisit l’habit (et le garde)
   const h = Number(new URLSearchParams(location.search).get('habit'));
-  if ([1, 2, 3].includes(h)) { reglages.habit = h; sauver(); }
+  if ([1, 2, 3].includes(h)) reglages.habit = h; // pour comparer seulement : jamais gardé (sauver remet 2)
 }
 moities.forEach(construireMoitie);
 brancher();
@@ -1098,6 +1306,12 @@ rafraichir();
 // pas de glissement au premier dessin : le curseur se pose, puis il glissera
 requestAnimationFrame(() => racine.classList.add('anime'));
 new ResizeObserver(placerFonds).observe(racine);
+recalerHauteur();
+for (const ev of ['resize', 'orientationchange', 'pageshow']) window.addEventListener(ev, () => recalerHauteur());
+if (window.visualViewport) visualViewport.addEventListener('resize', () => recalerHauteur());
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') recalerHauteur(); });
+setTimeout(recalerHauteur, 400); // sécurité : si la hauteur change après coup, la page se recale
+setTimeout(recalerHauteur, 1500);
 requestAnimationFrame(boucle);
 
 // Sans Internet : la page se garde pour la prochaine ouverture (seulement en https ou en local).
